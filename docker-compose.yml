@@ -1,0 +1,16 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: dplg-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: dplg
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+    ports:
+      - "5432:5432"
+    volumes:
+      - dplg_postgres_data:/var/lib/postgresql/data
+
+volumes:
+  dplg_postgres_data:

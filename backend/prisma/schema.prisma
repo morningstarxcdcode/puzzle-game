@@ -1,0 +1,73 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id            String       @id @default(cuid())
+  email         String?      @unique
+  name          String?
+  image         String?
+  oauthProvider String?
+  oauthSubject  String?      @unique
+  createdAt     DateTime     @default(now())
+  updatedAt     DateTime     @updatedAt
+  stats         UserStat?
+  dailyScores   DailyScore[]
+  challenges    Challenge[]  @relation("ChallengeCreator")
+}
+
+model UserStat {
+  id                String    @id @default(cuid())
+  userId            String    @unique
+  user              User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  currentStreak     Int       @default(0)
+  bestStreak        Int       @default(0)
+  totalSolved       Int       @default(0)
+  averageScore      Int       @default(0)
+  averageTimeTaken  Int       @default(0)
+  bestSprintScore   Int       @default(0)
+  lastSolvedDate    DateTime?
+  createdAt         DateTime  @default(now())
+  updatedAt         DateTime  @updatedAt
+}
+
+model DailyScore {
+  id            String    @id @default(cuid())
+  userId        String
+  user          User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  date          DateTime
+  score         Int
+  timeTaken     Int
+  difficulty    Int
+  attempts      Int
+  hintUsed      Boolean
+  verified      Boolean   @default(false)
+  seedSignature String?
+  syncedAt      DateTime  @default(now())
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @updatedAt
+
+  @@unique([userId, date])
+  @@index([userId, date])
+  @@index([date, verified, score, timeTaken])
+}
+
+model Challenge {
+  id               String    @id @default(cuid())
+  code             String    @unique
+  challengerUserId String
+  challengerUser   User      @relation("ChallengeCreator", fields: [challengerUserId], references: [id], onDelete: Cascade)
+  date             DateTime
+  targetScore      Int
+  targetTimeTaken  Int
+  difficulty       Int
+  createdAt        DateTime  @default(now())
+  expiresAt        DateTime
+
+  @@index([challengerUserId, date])
+}

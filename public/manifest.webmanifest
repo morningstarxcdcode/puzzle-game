@@ -1,0 +1,30 @@
+{
+  "name": "Daily Puzzle Logic Game",
+  "short_name": "Bluestock Logic",
+  "description": "Brand-compliant daily puzzle game with offline play, streaks, and a yearly heatmap.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#F6F5F5",
+  "theme_color": "#414BEA",
+  "icons": [
+    {
+      "src": "/assets/brand/logo/logo.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/assets/brand/logo/logo.webp",
+      "sizes": "512x512",
+      "type": "image/webp",
+      "purpose": "any"
+    },
+    {
+      "src": "/assets/brand/logo/logo.jpg",
+      "sizes": "512x512",
+      "type": "image/jpeg",
+      "purpose": "any"
+    }
+  ]
+}

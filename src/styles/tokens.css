@@ -1,0 +1,43 @@
+:root {
+  --color-ink: #222222;
+  --color-primary: #414bea;
+  --color-tint-blue: #d9e2ff;
+  --color-accent-orange: #f05537;
+  --color-mist: #f6f5f5;
+  --color-white: #ffffff;
+  --color-violet: #7752fe;
+  --color-deep-indigo: #190482;
+  --color-frost: #ddf2fd;
+  --color-powder: #c2d9ff;
+  --color-slate: #3d3b40;
+  --color-cobalt: #525ceb;
+  --color-steel: #bfcfe7;
+  --color-lilac: #f8edff;
+
+  --font-heading: "Poppins", sans-serif;
+  --font-body: "Open Sans", sans-serif;
+  --font-body-condensed: "Open Sans Condensed", "Open Sans", sans-serif;
+  --font-body-semi-condensed: "Open Sans SemiCondensed", "Open Sans", sans-serif;
+  --font-weight-regular: 400;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
+  --font-weight-bold: 700;
+  --font-weight-extrabold: 800;
+
+  --text-display: clamp(1.9rem, 4vw, 2.9rem);
+  --text-h1: clamp(1.7rem, 3.5vw, 2.4rem);
+  --text-h2: clamp(1.2rem, 1.9vw, 1.8rem);
+  --text-h3: 1.03rem;
+  --text-body-lg: 1rem;
+  --text-body: 0.95rem;
+  --text-body-sm: 0.84rem;
+  --text-caption: 0.76rem;
+
+  --radius-sm: 0.5rem;
+  --radius-md: 0.8rem;
+  --radius-lg: 1.2rem;
+  --radius-xl: 1.8rem;
+
+  --shadow-soft: 0 10px 25px rgba(25, 4, 130, 0.12);
+  --shadow-hover: 0 16px 30px rgba(65, 75, 234, 0.2);
+}
